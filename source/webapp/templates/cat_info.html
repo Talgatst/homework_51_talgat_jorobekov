@@ -1,0 +1,63 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Симулятор кота</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+
+        img {
+            width: 200px;
+            height: 200px;
+        }
+
+        .stats {
+            margin: 20px 0;
+            font-size: 18px;
+        }
+
+        .stats div {
+            margin: 5px 0;
+        }
+
+        select,
+        button {
+            font-size: 16px;
+            padding: 5px 10px;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Симулятор кота</h1>
+
+    <h2>{{ cat.name }}</h2>
+    <img src="{% static avatar %}" alt="Аватар кота">
+
+    <div class="stats">
+        <div>Возраст: {{ cat.age }}</div>
+        <div>Сытость: {{ cat.fullness }}</div>
+        <div>Счастье: {{ cat.happiness }}</div>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="action">Выберите действие:</label>
+        <select name="action" id="action">
+            <option value="feed">Покормить</option>
+            <option value="play">Поиграть</option>
+            <option value="sleep">Поспать</option>
+        </select>
+        <button type="submit">Применить</button>
+    </form>
+</body>
+
+</html>
